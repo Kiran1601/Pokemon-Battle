@@ -1,18 +1,33 @@
-const app = Vue.createApp({
-    setup() {
-        let pokemonName = Vue.ref('________');
-        function battle () {
-            fetch("/attack?pokemonA=Bulbasaur&pokemonB=Ivysaur")
-                .then(response => response.json())
-                .then(data => {
-                    pokemonName.value = data.winner;
-                    console.log(`This pokemon has ${data.hitPoints} hit points.`);
-                })
-        }
-        return {
-            pokemonName,
-            battle,
+new Vue({
+    el: '#app',
+    data: {
+        pokemonA: '',
+        pokemonB: '',
+        result: null,
+        error: null,
+    },
+    methods: {
+        battle() {
+            if (!this.pokemonA || !this.pokemonB) {
+                  this.error = "Please enter both Pokémon names!";
+                  return;
+            }
+
+            axios.get('/attack', {
+                params: {
+                    pokemonA: this.pokemonA,
+                    pokemonB: this.pokemonB
+                }
+            })
+            .then(response => {
+                this.result = response.data;
+                this.error = null; // Clear any previous errors
+            })
+            .catch(error => {
+                console.error("There was an error in the battle!", error);
+                this.error = "Error during battle. Please try again.";
+            });
         }
     }
 });
-app.mount('#app');
+

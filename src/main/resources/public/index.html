@@ -1,19 +1,38 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css" rel="stylesheet">
-    <link href="app.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/vue@3"></script>
+    <meta charset="UTF-8">
+    <title>Pokémon Battle</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js" defer></script>
 </head>
-<body>
-<div id="app" class="section is-size-2">
-    <p>{{ pokemonName }} wins</p>
-    <p>
-        <button v-on:click="battle()">Battle!</button>
-    </p>
-    <hr/>
-    <img class="sprite" v-bind:src="'https://img.pokemondb.net/sprites/home/normal/' + pokemonName.toLowerCase() + '.png'"/>
-</div>
-<script src="app.js"></script>
-</body>
+ <body>
+   <div id="app">
+      <h1>Pokémon Battle</h1>
+        <div class="field">
+            <label class="label">Pokémon A</label>
+            <div class="control">
+                <input class="input" type="text" v-model="pokemonA" placeholder="Enter Pokémon A">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Pokémon B</label>
+            <div class="control">
+                <input class="input" type="text" v-model="pokemonB" placeholder="Enter Pokémon B">
+            </div>
+        </div>
+        <div v-if="error" class="error-message">
+           {{ error }}
+        </div>
+       <button @click="battle" class="button-battle">Battle!</button>
+        <div v-if="result">
+          <p>{{ result.winner }} wins with {{ result.hitPoints }} HP left</p>
+        </div>
+  </div>
+ </body>
 </html>
+
+
+
