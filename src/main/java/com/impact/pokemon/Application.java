@@ -11,7 +11,7 @@ import java.util.Map;
 public class Application {
 
     private static final Logger logger = LoggerFactory.getLogger(Application.class);
-    private static final int PORT = 8080;
+    private static final int PORT = 8085;
 
     public static void main(String[] args) {
         SpringApplication app = new SpringApplication(Application.class);
